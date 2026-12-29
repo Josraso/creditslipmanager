@@ -1,11 +1,5 @@
-{*
-* Credit Slip Manager module
-* Admin order tab link template
-*}
-
-<li class="nav-item">
-    <a class="nav-link" data-toggle="tab" href="#creditSlipManager">
-        <i class="icon-file-text"></i>
-        {l s='Credit Slips' mod='creditslipmanager'} <span class="badge">{$creditSlipCount}</span>
-    </a>
+<li{if $csm_new_theme} class="nav-item"{/if}>
+  <a{if $csm_new_theme} class="nav-link" data-toggle="tab" role="tab"{/if} href="#creditSlipManager">
+    {l s='Abonos' mod='creditslipmanager'} ({$csm_slips|count})
+  </a>
 </li>

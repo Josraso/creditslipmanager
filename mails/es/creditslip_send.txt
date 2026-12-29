@@ -1,0 +1,13 @@
+Hola {csm_nombre}:
+
+Te enviamos el abono {csm_abono} de tu pedido {csm_pedido}.
+
+Fecha: {csm_fecha}
+Importe: {csm_importe}
+Forma de devolución: {csm_forma}
+Estado: {csm_estado}
+
+Lo tienes adjunto en PDF.
+
+{shop_name}
+{shop_url}

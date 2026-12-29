@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="UTF-8"><title>Credit slip {csm_abono}</title></head>
+<body style="font-family:Arial,sans-serif;line-height:1.6;color:#333;max-width:600px;margin:0 auto;padding:20px">
+<h2 style="margin-top:0">Credit slip {csm_abono}</h2>
+<p>Hello <strong>{csm_nombre}</strong>,</p>
+<p>Here is the credit slip for your order.</p>
+<table style="width:100%;border-collapse:collapse">
+<tr><td style="padding:6px 0;color:#666;width:40%">Order</td><td style="padding:6px 0">{csm_pedido}</td></tr>
+<tr><td style="padding:6px 0;color:#666;width:40%">Date</td><td style="padding:6px 0">{csm_fecha}</td></tr>
+<tr><td style="padding:6px 0;color:#666;width:40%">Amount</td><td style="padding:6px 0">{csm_importe}</td></tr>
+<tr><td style="padding:6px 0;color:#666;width:40%">Refund method</td><td style="padding:6px 0">{csm_forma}</td></tr>
+<tr><td style="padding:6px 0;color:#666;width:40%">Status</td><td style="padding:6px 0">{csm_estado}</td></tr>
+</table>
+<p>You will find it attached as a PDF.</p>
+<p style="font-size:12px;color:#777;border-top:1px solid #eee;padding-top:12px"><strong>{shop_name}</strong> · {shop_url}</p>
+</body>
+</html>

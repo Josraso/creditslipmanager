@@ -31,7 +31,7 @@ class Creditslipmanager extends Module
     {
         $this->name = 'creditslipmanager';
         $this->tab = 'administration';
-        $this->version = '1.3.0';
+        $this->version = '1.3.1';
         $this->author = 'josra';
         $this->need_instance = 0;
         $this->ps_versions_compliancy = array('min' => '1.7.0.0', 'max' => _PS_VERSION_);
@@ -1024,14 +1024,22 @@ class Creditslipmanager extends Module
     {
         $where = '1' . Shop::addSqlRestriction(false, 'o');
         if (isset($filters['csm_q'])) {
+            // Se admite tal como se ve en pantalla: "3", "#3", "000003" o el número de abono con su prefijo
             $q = $filters['csm_q'];
-            $like = '\'%' . pSQL(addcslashes($q, '%_')) . '%\'';
-            $where .= ' AND (o.`reference` LIKE ' . $like . ' OR CONCAT(c.`firstname`, \' \', c.`lastname`) LIKE ' . $like
-                . ' OR c.`email` LIKE ' . $like . ' OR i.`fs_code` LIKE ' . $like;
-            if (ctype_digit($q)) {
-                $where .= ' OR s.`id_order` = ' . (int) $q . ' OR s.`id_order_slip` = ' . (int) $q;
+            $number = trim(ltrim($q, '#'));
+            $prefix = trim(ltrim((string) Configuration::get('PS_CREDIT_SLIP_PREFIX', (int) $this->context->language->id), '#'));
+            $slip = $prefix !== '' && stripos($number, $prefix) === 0 ? trim(substr($number, strlen($prefix))) : '';
+            if (ctype_digit($slip)) {
+                $where .= ' AND s.`id_order_slip` = ' . (int) $slip;
+            } elseif (ctype_digit($number)) {
+                // Un número busca ese pedido o ese abono, no todo lo que lo contenga
+                $where .= ' AND (s.`id_order_slip` = ' . (int) $number . ' OR s.`id_order` = ' . (int) $number
+                    . ' OR o.`reference` = \'' . pSQL($number) . '\' OR i.`fs_code` = \'' . pSQL($number) . '\')';
+            } else {
+                $like = '\'%' . pSQL(addcslashes($q, '%_')) . '%\'';
+                $where .= ' AND (o.`reference` LIKE ' . $like . ' OR CONCAT(c.`firstname`, \' \', c.`lastname`) LIKE ' . $like
+                    . ' OR c.`email` LIKE ' . $like . ' OR i.`fs_code` LIKE ' . $like . ')';
             }
-            $where .= ')';
         }
         if (isset($filters['csm_from'])) {
             $where .= ' AND s.`date_add` >= \'' . pSQL($filters['csm_from']) . ' 00:00:00\'';

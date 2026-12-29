@@ -1,5 +1,9 @@
 # Changelog - creditslipmanager
 
+## 1.3.1 — 2026-12-29
+- El buscador encuentra el pedido o el abono escribiendo el número como se ve en pantalla: 3, #3, 000003 o con el prefijo de los abonos.
+- Al buscar un número sale solo ese pedido o abono, no todos los que lo contienen en la referencia o el email.
+
 ## 1.3.0 — 2026-12-29
 **Se arregla**
 - Al corregir un abono cambian a la vez la línea, los totales, el PDF y lo devuelto en el pedido. Antes cambiaba solo la línea y el abono quedaba descuadrado.

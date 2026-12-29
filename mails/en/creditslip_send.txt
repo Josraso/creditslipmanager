@@ -1,0 +1,11 @@
+Hello {csm_nombre},
+
+Please find attached the credit slip {csm_abono} for your order {csm_pedido}.
+
+Date: {csm_fecha}
+Amount: {csm_importe}
+Refund method: {csm_forma}
+Status: {csm_estado}
+
+{shop_name}
+{shop_url}
